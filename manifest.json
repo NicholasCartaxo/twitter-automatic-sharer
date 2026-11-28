@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Twitter automatic sharer",
+  "version": "1.0.0",
+  "description": "Adds a button to every tweet that instantly sends it to a DM conversation you choose.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://x.com/*", "https://twitter.com/*", "https://abs.twimg.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Tweet to DM",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://x.com/*", "https://twitter.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
